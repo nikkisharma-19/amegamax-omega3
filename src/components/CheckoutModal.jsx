@@ -13,9 +13,9 @@ import {
   LogIn
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { useCart } from '../../context/CartContext';
-import { useUI } from '../../context/UIContext';
-import { RAZORPAY_CONFIG } from '../../config/payment';
+import { useCart } from '../context/CartContext';
+import { useUI } from '../context/UIContext';
+import { RAZORPAY_CONFIG } from '../config/payment';
 
 export const CheckoutModal = () => {
   const { isCheckoutOpen, closeCheckout, openOrderSuccess, user, setIsAuthOpen, showToast } = useUI();
@@ -219,27 +219,27 @@ export const CheckoutModal = () => {
           {/* Mandatory Sign In Status Bar */}
           {user ? (
             <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center justify-between text-xs">
-              <div className="flex items-center space-x-2 text-emerald-900 font-bold">
+              <div className="flex items-center space-x-2 text-emerald-700 font-bold">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
                 <span>Signed In as <strong>{user.name}</strong> ({user.contact})</span>
               </div>
-              <span className="text-emerald-700 bg-emerald-100 text-[10px] font-black uppercase px-2 py-0.5 rounded-full">
+              <span className="text-emerald-700 bg-emerald-100 text-xs font-black uppercase px-2 py-0.5 rounded-full">
                 Verified Account
               </span>
             </div>
           ) : (
             <div className="p-4 bg-amber-50 border-2 border-amber-300 rounded-2xl space-y-2.5 animate-pulse">
               <div className="flex items-center space-x-2 text-amber-900 font-black text-sm">
-                <AlertCircle className="w-5 h-5 text-amber-700 flex-shrink-0" />
+                <AlertCircle className="w-5 h-5 text-amber-400 flex-shrink-0" />
                 <span>Sign In Required Before Placing Order</span>
               </div>
-              <p className="text-xs text-amber-800 leading-relaxed">
+              <p className="text-xs text-amber-900 leading-relaxed">
                 You must verify your mobile number or email before placing your order. An account ensures your parcel is tracked and protected.
               </p>
               <button
                 type="button"
                 onClick={() => setIsAuthOpen(true)}
-                className="w-full py-2.5 rounded-xl bg-[#7A0000] hover:bg-[#600000] text-white font-bold text-xs shadow flex items-center justify-center space-x-2 transition-all"
+                className="btn-primary w-full py-2.5 text-xs"
               >
                 <LogIn className="w-4 h-4" />
                 <span>Click Here to Sign In / Verify Mobile OTP →</span>
@@ -411,7 +411,7 @@ export const CheckoutModal = () => {
             <button
               type="button"
               onClick={() => setIsAuthOpen(true)}
-              className="w-full py-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-sm sm:text-base shadow-xl transition-all flex items-center justify-center space-x-2 border-2 border-amber-400 transform hover:-translate-y-0.5"
+              className="w-full py-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-900 font-black text-sm sm:text-base shadow-xl transition-all flex items-center justify-center space-x-2 border-2 border-amber-400 transform hover:-translate-y-0.5"
             >
               <LogIn className="w-5 h-5" />
               <span>Sign In with Mobile to Place Order (₹{grandTotal.toFixed(2)})</span>
@@ -420,7 +420,7 @@ export const CheckoutModal = () => {
             <button
               type="submit"
               disabled={isProcessing}
-              className="w-full py-4 rounded-2xl bg-[#7A0000] hover:bg-[#600000] disabled:opacity-60 text-white font-black text-base shadow-xl transition-all flex items-center justify-center space-x-2 border border-rose-900/40"
+              className="btn-primary w-full disabled:opacity-60"
             >
               <span>
                 {isProcessing
@@ -444,7 +444,7 @@ export const CheckoutModal = () => {
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full py-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm border border-emerald-300 flex items-center justify-center space-x-2 transition-colors"
+            className="w-full py-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs sm:text-sm border border-emerald-300 flex items-center justify-center space-x-2 transition-colors"
           >
             <MessageCircle className="w-4 h-4 text-emerald-600" />
             <span>Or Confirm Order Directly via WhatsApp →</span>

@@ -14,9 +14,9 @@ import {
   Truck
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { useUI } from '../../context/UIContext';
-import { useCart } from '../../context/CartContext';
-import { PRODUCTS } from '../../data/products';
+import { useUI } from '../context/UIContext';
+import { useCart } from '../context/CartContext';
+import { PRODUCTS } from '../data/products';
 
 export const NutritionQuizModal = () => {
   const { isQuizOpen, setIsQuizOpen, showToast, openCheckout } = useUI();
@@ -76,7 +76,7 @@ export const NutritionQuizModal = () => {
               <h2 className="text-lg sm:text-xl font-black text-[#7A0000]">
                 Amega Max Dosage Calculator
               </h2>
-              <p className="text-[11px] text-slate-500 font-semibold">Personalized EPA & DHA Daily Requirement</p>
+              <p className="text-xs text-slate-500 font-semibold">Personalized EPA & DHA Daily Requirement</p>
             </div>
           </div>
 
@@ -121,10 +121,10 @@ export const NutritionQuizModal = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[
-                  { id: 'heart', label: 'Heart & Cardiovascular Health', desc: 'Maintain clear arteries & healthy lipid levels', icon: Heart, color: 'text-rose-500' },
-                  { id: 'brain', label: 'Brain Focus & Screen Time Relief', desc: 'Mental sharpness, memory & eye retina support', icon: Zap, color: 'text-amber-500' },
+                  { id: 'heart', label: 'Heart & Cardiovascular Health', desc: 'Maintain clear arteries & healthy lipid levels', icon: Heart, color: 'text-[#7A0000]' },
+                  { id: 'brain', label: 'Brain Focus & Screen Time Relief', desc: 'Mental sharpness, memory & eye retina support', icon: Zap, color: 'text-amber-400' },
                   { id: 'joints', label: 'Joint Mobility & Cartilage Flexibility', desc: 'Reduce morning knee & shoulder stiffness', icon: Award, color: 'text-emerald-600' },
-                  { id: 'vitality', label: 'Overall Daily Longevity & Immunity', desc: 'Cellular lipid balance & daily energy', icon: ShieldCheck, color: 'text-cyan-600' }
+                  { id: 'vitality', label: 'Overall Daily Longevity & Immunity', desc: 'Cellular lipid balance & daily energy', icon: ShieldCheck, color: 'text-emerald-600' }
                 ].map((opt) => {
                   const isSelected = answers.goal === opt.id;
                   const Icon = opt.icon;
@@ -141,7 +141,7 @@ export const NutritionQuizModal = () => {
                       <Icon className={`w-5 h-5 flex-shrink-0 mt-0.5 ${opt.color}`} />
                       <div>
                         <p className="font-extrabold text-sm text-slate-900">{opt.label}</p>
-                        <p className="text-[11px] text-slate-500 mt-0.5">{opt.desc}</p>
+                        <p className="text-xs text-slate-500 mt-0.5">{opt.desc}</p>
                       </div>
                     </button>
                   );
@@ -152,7 +152,7 @@ export const NutritionQuizModal = () => {
                 <button
                   onClick={handleNext}
                   disabled={!answers.goal}
-                  className="px-8 py-3.5 rounded-full bg-[#7A0000] hover:bg-[#600000] disabled:opacity-40 text-white font-black text-sm shadow-md transition-all flex items-center space-x-2"
+                  className="btn-primary disabled:opacity-40"
                 >
                   <span>Next Step</span>
                   <ArrowRight className="w-4 h-4" />
@@ -200,7 +200,7 @@ export const NutritionQuizModal = () => {
               <div className="flex justify-between pt-4">
                 <button
                   onClick={() => setStep(1)}
-                  className="px-6 py-3 rounded-full border border-slate-200 text-slate-600 font-bold text-sm hover:bg-slate-50 flex items-center space-x-1"
+                  className="btn-light"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Back</span>
@@ -208,7 +208,7 @@ export const NutritionQuizModal = () => {
                 <button
                   onClick={handleNext}
                   disabled={!answers.diet}
-                  className="px-8 py-3.5 rounded-full bg-[#7A0000] hover:bg-[#600000] disabled:opacity-40 text-white font-black text-sm shadow-md transition-all flex items-center space-x-2"
+                  className="btn-primary disabled:opacity-40"
                 >
                   <span>Next Step</span>
                   <ArrowRight className="w-4 h-4" />
@@ -248,7 +248,7 @@ export const NutritionQuizModal = () => {
                       }`}
                     >
                       <p className="font-extrabold text-sm text-slate-900">{opt.label}</p>
-                      <p className="text-[11px] text-slate-500 mt-0.5">{opt.desc}</p>
+                      <p className="text-xs text-slate-500 mt-0.5">{opt.desc}</p>
                     </button>
                   );
                 })}
@@ -257,7 +257,7 @@ export const NutritionQuizModal = () => {
               <div className="flex justify-between pt-4">
                 <button
                   onClick={() => setStep(2)}
-                  className="px-6 py-3 rounded-full border border-slate-200 text-slate-600 font-bold text-sm hover:bg-slate-50 flex items-center space-x-1"
+                  className="btn-light"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Back</span>
@@ -265,7 +265,7 @@ export const NutritionQuizModal = () => {
                 <button
                   onClick={handleNext}
                   disabled={!answers.activity}
-                  className="px-8 py-3.5 rounded-full bg-[#7A0000] hover:bg-[#600000] disabled:opacity-40 text-white font-black text-sm shadow-md transition-all flex items-center space-x-2"
+                  className="btn-primary disabled:opacity-40"
                 >
                   <span>Calculate My Dosage</span>
                   <Sparkles className="w-4 h-4" />
@@ -278,7 +278,7 @@ export const NutritionQuizModal = () => {
           {step === 4 && (
             <div className="space-y-6 animate-in zoom-in-95 duration-300">
               <div className="text-center space-y-1">
-                <span className="text-xs font-black text-emerald-800 uppercase tracking-wider bg-emerald-100 px-3.5 py-1 rounded-full border border-emerald-200">
+                <span className="text-xs font-black text-emerald-700 uppercase tracking-wider bg-emerald-100 px-3.5 py-1 rounded-full border border-emerald-200">
                   Dosage Calibration Complete
                 </span>
                 <h3 className="text-2xl font-black text-slate-900 pt-1">
@@ -299,7 +299,7 @@ export const NutritionQuizModal = () => {
                       className="w-16 h-16 object-contain rounded-xl bg-white p-1 border border-slate-200 shadow-sm"
                     />
                     <div>
-                      <span className="text-[10px] font-black bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full uppercase">
+                      <span className="text-xs font-black bg-amber-400 text-slate-900 px-2 py-0.5 rounded-full">
                         ★ BEST VALUE RECOMMENDATION ★
                       </span>
                       <h4 className="text-lg font-black text-slate-900 mt-0.5">
@@ -314,13 +314,13 @@ export const NutritionQuizModal = () => {
                       ₹778.80
                     </p>
                     <p className="text-xs text-slate-400 line-through">₹1,298.00</p>
-                    <span className="text-[10px] font-black text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
+                    <span className="text-xs font-black text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
                       SAVE 40% + FREE SHIPPING
                     </span>
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-rose-200/60 text-xs text-slate-700 space-y-1">
+                <div className="pt-2 border-t border-rose-200/60 text-xs text-slate-600 space-y-1">
                   <p>✓ 100% Molecularly Distilled & Mercury Tested</p>
                   <p>✓ Enteric Coated for Zero Fishy Burps or Odor</p>
                   <p>✓ Free Express Shipping direct to your door</p>
@@ -328,7 +328,7 @@ export const NutritionQuizModal = () => {
 
                 <button
                   onClick={handleAddRecommendedToCart}
-                  className="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-[#8A0000] to-[#6A0000] hover:from-amber-400 hover:to-[#7A0000] text-white font-black text-sm sm:text-base shadow-xl hover:shadow-2xl transition-all flex items-center justify-center space-x-2"
+                  className="btn-primary w-full"
                 >
                   <ShoppingBag className="w-5 h-5" />
                   <span>Claim 2 Bottles @ 40% OFF (₹778.80 Total)</span>

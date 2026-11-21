@@ -1,6 +1,6 @@
 import React from 'react';
 import { Sparkles, ArrowRight, CheckCircle2, UserCheck, Shield, Heart } from 'lucide-react';
-import { useUI } from '../../context/UIContext';
+import { useUI } from '../context/UIContext';
 
 export const NutritionQuizBanner = () => {
   const { setIsQuizOpen } = useUI();
@@ -15,7 +15,7 @@ export const NutritionQuizBanner = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
           <div className="lg:col-span-8 space-y-4 text-center lg:text-left">
-            <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md px-3.5 py-1 rounded-full text-xs font-bold text-amber-300 border border-white/15">
+            <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md px-3.5 py-1 rounded-full text-xs font-bold text-amber-400 border border-white/15">
               <Sparkles className="w-4 h-4 text-amber-400" />
               <span>Personalized Omega-3 Dosage Calculator</span>
             </div>
@@ -24,7 +24,7 @@ export const NutritionQuizBanner = () => {
               Curious about how much EPA & DHA your body needs daily?
             </h2>
 
-            <p className="text-sm sm:text-base text-slate-200 max-w-2xl font-normal leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-300 max-w-2xl font-normal leading-relaxed">
               Take our 60-second lifestyle assessment. Discover your recommended daily softgel intake for heart health, desk screen time, or active sports recovery.
             </p>
 
@@ -47,7 +47,7 @@ export const NutritionQuizBanner = () => {
           <div className="lg:col-span-4 flex justify-center lg:justify-end">
             <button
               onClick={() => setIsQuizOpen(true)}
-              className="px-8 py-4 rounded-2xl bg-[#7A0000] hover:bg-[#600000] text-white font-black text-sm sm:text-base shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center space-x-3 border border-rose-800/40"
+              className="btn-primary"
             >
               <span>Start 60-Sec Assessment</span>
               <ArrowRight className="w-5 h-5" />

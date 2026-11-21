@@ -7,28 +7,28 @@ export const BrandUsps = () => {
       title: '1000mg Pure Marine Oil',
       subtitle: 'Derived from wild deep-sea fish',
       icon: Droplet,
-      iconColor: 'text-cyan-500',
+      iconColor: 'text-emerald-600',
       bgColor: 'bg-cyan-50'
     },
     {
       title: 'Molecularly Distilled',
       subtitle: 'Zero heavy metals & mercury tested',
       icon: ShieldCheck,
-      iconColor: 'text-emerald-500',
+      iconColor: 'text-emerald-600',
       bgColor: 'bg-emerald-50'
     },
     {
       title: 'Optimal EPA & DHA Ratio',
       subtitle: '360mg EPA + 240mg DHA per softgel',
       icon: Sparkles,
-      iconColor: 'text-amber-500',
+      iconColor: 'text-amber-400',
       bgColor: 'bg-amber-50'
     },
     {
       title: 'Zero Fishy Aftertaste',
       subtitle: 'Enteric coated for smooth absorption',
       icon: HeartHandshake,
-      iconColor: 'text-rose-500',
+      iconColor: 'text-[#7A0000]',
       bgColor: 'bg-rose-50'
     }
   ];
@@ -58,7 +58,7 @@ export const BrandUsps = () => {
                   <Icon className={`w-8 h-8 ${usp.iconColor}`} />
                 </div>
                 <div>
-                  <h3 className="text-sm sm:text-base font-extrabold text-slate-800">
+                  <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
                     {usp.title}
                   </h3>
                   <p className="text-xs text-slate-500 font-medium mt-0.5">

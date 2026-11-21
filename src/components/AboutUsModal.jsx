@@ -1,6 +1,6 @@
 import React from 'react';
 import { Award, ShieldCheck, Globe, CheckCircle2, Sparkles, MapPin, Phone, Mail } from 'lucide-react';
-import { useUI } from '../../context/UIContext';
+import { useUI } from '../context/UIContext';
 
 export const AboutUsModal = () => {
   const { setActiveTab } = useUI();
@@ -46,7 +46,7 @@ export const AboutUsModal = () => {
           </div>
 
           <div className="p-6 rounded-3xl bg-slate-50 border border-slate-100 space-y-3 text-center sm:text-left">
-            <div className="w-12 h-12 rounded-2xl bg-blue-100 text-brand-blue flex items-center justify-center mx-auto sm:mx-0">
+            <div className="w-12 h-12 rounded-2xl bg-blue-100 text-[#7A0000] flex items-center justify-center mx-auto sm:mx-0">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <h3 className="font-extrabold text-base text-slate-900">100% Indian RDA Compliant</h3>
@@ -56,7 +56,7 @@ export const AboutUsModal = () => {
           </div>
 
           <div className="p-6 rounded-3xl bg-slate-50 border border-slate-100 space-y-3 text-center sm:text-left">
-            <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto sm:mx-0">
+            <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-400 flex items-center justify-center mx-auto sm:mx-0">
               <Sparkles className="w-6 h-6" />
             </div>
             <h3 className="font-extrabold text-base text-slate-900">Superior Absorption</h3>
@@ -69,11 +69,11 @@ export const AboutUsModal = () => {
         {/* The Amega Max Promise */}
         <div className="p-8 rounded-3xl bg-gradient-to-r from-rose-50 via-pink-50 to-amber-50 border border-rose-100/80 space-y-4">
           <h2 className="text-2xl font-black text-slate-900">The Amega Max Promise</h2>
-          <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
             Amega Max was founded with the mission of providing honest, pure, and high-potency nutritional supplements directly to families across India. By cutting out unnecessary middleman markups, we provide premium deep-sea Omega-3 at affordable direct-to-consumer prices.
           </p>
 
-          <div className="pt-2 flex flex-wrap gap-4 text-xs font-bold text-slate-800">
+          <div className="pt-2 flex flex-wrap gap-4 text-xs font-bold text-slate-900">
             <div className="flex items-center space-x-1.5">
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
               <span>100% Mercury & Heavy Metal Tested</span>
@@ -118,7 +118,7 @@ export const AboutUsModal = () => {
 
             <div className="space-y-1">
               <div className="flex items-center space-x-1.5 font-bold text-slate-900">
-                <Mail className="w-4 h-4 text-cyan-600" />
+                <Mail className="w-4 h-4 text-emerald-600" />
                 <span>Email Support:</span>
               </div>
               <a href="mailto:orders@amegamax.in" className="block text-slate-900 font-semibold hover:underline">
@@ -133,7 +133,7 @@ export const AboutUsModal = () => {
         <div className="text-center pt-2">
           <button
             onClick={scrollToOffer}
-            className="px-8 py-4 rounded-full bg-[#7A0000] hover:bg-[#600000] text-white font-black text-sm shadow-xl transition-all"
+            className="btn-primary"
           >
             Order Amega Max Omega-3 (Save Up to 40%) →
           </button>

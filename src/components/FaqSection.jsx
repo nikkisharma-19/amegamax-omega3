@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FAQS } from '../../data/faqs';
+import { FAQS } from '../data/faqs';
 import { ChevronDown, Search, HelpCircle, Phone, Mail, MapPin } from 'lucide-react';
 
 export const FaqSection = () => {
@@ -57,10 +57,10 @@ export const FaqSection = () => {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
+                className={`whitespace-nowrap ${
                   isSelected
-                    ? 'bg-[#7A0000] text-white shadow-xs'
-                    : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+                    ? 'btn-primary py-2 px-4 text-xs'
+                    : 'btn-light py-2 px-4 text-xs'
                 }`}
               >
                 {cat === 'all' ? 'All Questions' : cat}
@@ -87,7 +87,7 @@ export const FaqSection = () => {
                     onClick={() => setExpandedIndex(isExpanded ? null : idx)}
                     className="w-full p-5 text-left flex items-center justify-between space-x-4 hover:bg-slate-50/60 transition-colors"
                   >
-                    <span className="font-extrabold text-sm sm:text-base text-slate-800">
+                    <span className="font-extrabold text-sm sm:text-base text-slate-900">
                       {faq.question}
                     </span>
                     <ChevronDown
@@ -123,7 +123,7 @@ export const FaqSection = () => {
             <div className="flex flex-wrap gap-2 justify-center sm:justify-start">
               <a
                 href="tel:919413304333"
-                className="px-4 py-2.5 rounded-full bg-white text-slate-800 border border-slate-200 text-xs font-bold shadow-xs hover:bg-slate-100 flex items-center space-x-1.5"
+                className="px-4 py-2.5 rounded-full bg-white text-slate-900 border border-slate-200 text-xs font-bold shadow-xs hover:bg-slate-100 flex items-center space-x-1.5"
               >
                 <Phone className="w-3.5 h-3.5 text-emerald-600" />
                 <span>+91 94133 04333</span>

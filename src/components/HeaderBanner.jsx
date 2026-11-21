@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { HEADER_TICKER } from '../../data/promotions';
+import { HEADER_TICKER } from '../data/promotions';
 import { ChevronLeft, ChevronRight, Sparkles, Tag, Truck } from 'lucide-react';
-import { useUI } from '../../context/UIContext';
+import { useUI } from '../context/UIContext';
 
 export const HeaderBanner = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -49,12 +49,12 @@ export const HeaderBanner = () => {
         {/* Sliding Message Text */}
         <div className="flex-1 flex items-center justify-center text-center space-x-2 px-2 overflow-hidden">
           <Sparkles className="w-3.5 h-3.5 text-amber-400 flex-shrink-0 animate-pulse" />
-          <span className="font-semibold truncate tracking-tight text-[11px] sm:text-xs text-slate-100">
+          <span className="font-semibold truncate tracking-tight text-xs text-slate-300">
             {currentPromo.text}
           </span>
           <button
             onClick={scrollToOffer}
-            className="underline font-black text-amber-300 hover:text-amber-200 transition-colors flex-shrink-0 ml-1.5 flex items-center space-x-0.5"
+            className="underline font-black text-amber-400 hover:text-amber-200 transition-colors flex-shrink-0 ml-1.5 flex items-center space-x-0.5"
           >
             <span>{currentPromo.linkText} →</span>
           </button>

@@ -15,9 +15,9 @@ import {
   Info,
   Lock
 } from 'lucide-react';
-import { useUI } from '../../context/UIContext';
-import { useCart } from '../../context/CartContext';
-import { PRODUCTS } from '../../data/products';
+import { useUI } from '../context/UIContext';
+import { useCart } from '../context/CartContext';
+import { PRODUCTS } from '../data/products';
 
 export const ProductDetailModal = () => {
   const { selectedProductForDetail, closeProductDetail, showToast, openCheckout } = useUI();
@@ -68,7 +68,7 @@ export const ProductDetailModal = () => {
         {/* Close Button */}
         <button
           onClick={closeProductDetail}
-          className="absolute top-4 right-4 z-20 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+          className="absolute top-4 right-4 z-20 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors"
           aria-label="Close product view"
         >
           <X className="w-5 h-5" />
@@ -122,7 +122,7 @@ export const ProductDetailModal = () => {
                 <span className="text-xs font-bold uppercase tracking-wider text-[#7A0000] bg-rose-50 px-2.5 py-1 rounded-full border border-rose-100">
                   {product.badge}
                 </span>
-                <div className="flex items-center space-x-1 text-amber-500 text-xs font-bold bg-amber-50 px-2.5 py-1 rounded-full">
+                <div className="flex items-center space-x-1 text-amber-400 text-xs font-bold bg-amber-50 px-2.5 py-1 rounded-full">
                   <Star className="w-3.5 h-3.5 fill-current" />
                   <span>{product.rating}</span>
                   <span className="text-slate-400 font-normal">({product.reviewCount} reviews)</span>
@@ -140,7 +140,7 @@ export const ProductDetailModal = () => {
 
               {/* Pack Selector Cards */}
               <div className="space-y-2">
-                <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block">
+                <label className="text-xs font-bold text-slate-600 uppercase tracking-wider block">
                   Select Bottle Package:
                 </label>
                 <div className="space-y-2">
@@ -162,7 +162,7 @@ export const ProductDetailModal = () => {
                           </div>
                           <div>
                             <p className="font-bold text-xs sm:text-sm text-slate-900">{v.size}</p>
-                            <p className="text-[11px] text-slate-500">
+                            <p className="text-xs text-slate-500">
                               {v.shippingFee === 0 ? 'FREE Delivery' : '₹49 Shipping'} • {v.discount}% OFF
                             </p>
                           </div>
@@ -170,7 +170,7 @@ export const ProductDetailModal = () => {
 
                         <div className="text-right">
                           <p className="font-black text-sm text-[#7A0000]">₹{v.finalTotal.toFixed(2)}</p>
-                          <p className="text-[10px] text-slate-400 line-through">₹{v.originalPrice.toFixed(2)}</p>
+                          <p className="text-xs text-slate-400 line-through">₹{v.originalPrice.toFixed(2)}</p>
                         </div>
                       </div>
                     );
@@ -182,7 +182,7 @@ export const ProductDetailModal = () => {
               <button
                 onClick={handleAddToCart}
                 disabled={isAdding}
-                className="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-[#8A0000] to-[#6A0000] hover:from-amber-400 hover:to-[#7A0000] text-white font-black text-sm shadow-xl transition-all flex items-center justify-center space-x-2"
+                className="btn-primary w-full"
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span>{isAdding ? 'Processing...' : `Order Now (₹${selectedVariant.finalTotal.toFixed(2)})`}</span>
@@ -190,8 +190,8 @@ export const ProductDetailModal = () => {
 
               {/* Pincode Checker */}
               <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 space-y-2">
-                <div className="flex items-center space-x-2 text-xs font-bold text-slate-700">
-                  <Truck className="w-4 h-4 text-brand-blue" />
+                <div className="flex items-center space-x-2 text-xs font-bold text-slate-600">
+                  <Truck className="w-4 h-4 text-[#7A0000]" />
                   <span>Check Delivery Date & Pincode</span>
                 </div>
                 <form onSubmit={handlePincodeCheck} className="flex space-x-2">
@@ -205,7 +205,7 @@ export const ProductDetailModal = () => {
                   />
                   <button
                     type="submit"
-                    className="px-4 py-1.5 rounded-xl bg-slate-900 text-white font-bold text-xs"
+                    className="btn-dark"
                   >
                     Check
                   </button>

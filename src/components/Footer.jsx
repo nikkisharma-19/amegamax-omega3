@@ -9,7 +9,7 @@ import {
   Award,
   Globe
 } from 'lucide-react';
-import { useUI } from '../../context/UIContext';
+import { useUI } from '../context/UIContext';
 
 export const Footer = () => {
   const { setActiveTab, setIsTrackOrderOpen } = useUI();
@@ -40,7 +40,7 @@ export const Footer = () => {
             </div>
           </div>
           <div className="flex items-center space-x-3 justify-center sm:justify-start">
-            <ShieldCheck className="w-8 h-8 text-emerald-400 flex-shrink-0" />
+            <ShieldCheck className="w-8 h-8 text-emerald-600 flex-shrink-0" />
             <div>
               <p className="font-bold text-white text-sm">Molecularly Distilled</p>
               <p className="text-xs text-slate-400">100% Mercury & Heavy Metal Free</p>
@@ -51,12 +51,12 @@ export const Footer = () => {
               ₹
             </div>
             <div>
-              <p className="font-bold text-white text-sm">FREE Express Delivery</p>
+              <p className="font-bold text-white text-sm">Free Express Delivery</p>
               <p className="text-xs text-slate-400">On all orders of 2 or more bottles</p>
             </div>
           </div>
           <div className="flex items-center space-x-3 justify-center sm:justify-start">
-            <Clock className="w-8 h-8 text-cyan-400 flex-shrink-0" />
+            <Clock className="w-8 h-8 text-slate-300 flex-shrink-0" />
             <div>
               <p className="font-bold text-white text-sm">Fast 24h Dispatch</p>
               <p className="text-xs text-slate-400">Delivery across 20,000+ pincodes</p>
@@ -157,7 +157,7 @@ export const Footer = () => {
                 </span>
               </div>
               <div className="flex items-center space-x-2">
-                <Phone className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                <Phone className="w-4 h-4 text-emerald-600 flex-shrink-0" />
                 <a href="tel:919413304333" className="text-white hover:underline font-semibold">
                   +91 94133 04333
                 </a>
@@ -165,7 +165,7 @@ export const Footer = () => {
               <p className="text-xs text-slate-400 pl-6">Mon to Sat | 10:00 AM – 6:00 PM IST</p>
               
               <div className="flex items-center space-x-2">
-                <Mail className="w-4 h-4 text-cyan-400 flex-shrink-0" />
+                <Mail className="w-4 h-4 text-slate-300 flex-shrink-0" />
                 <a href="mailto:orders@amegamax.in" className="text-white hover:underline">
                   orders@amegamax.in
                 </a>

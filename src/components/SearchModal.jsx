@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Search, X, Star, ArrowRight, Sparkles, Check } from 'lucide-react';
-import { useUI } from '../../context/UIContext';
-import { PRODUCTS } from '../../data/products';
+import { useUI } from '../context/UIContext';
+import { PRODUCTS } from '../data/products';
 
 export const SearchModal = () => {
   const { isSearchOpen, setIsSearchOpen, openCheckout } = useUI();
@@ -52,7 +52,7 @@ export const SearchModal = () => {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search Amega Max Omega-3 benefits, EPA/DHA, pricing..."
-            className="w-full bg-transparent text-base sm:text-lg font-medium text-slate-800 focus:outline-none placeholder-slate-400"
+            className="w-full bg-transparent text-base sm:text-lg font-medium text-slate-900 focus:outline-none placeholder-slate-400"
           />
           {query && (
             <button
@@ -64,7 +64,7 @@ export const SearchModal = () => {
           )}
           <button
             onClick={() => setIsSearchOpen(false)}
-            className="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold"
+            className="btn-light py-1.5 px-3 text-xs"
           >
             ESC
           </button>
@@ -73,7 +73,7 @@ export const SearchModal = () => {
         {/* Quick Trending Tags */}
         <div className="p-6 space-y-4">
           <div className="flex items-center space-x-2 text-xs font-bold text-slate-400 uppercase tracking-wider">
-            <Sparkles className="w-4 h-4 text-amber-500" />
+            <Sparkles className="w-4 h-4 text-amber-400" />
             <span>Popular Topics & Benefits</span>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -81,7 +81,7 @@ export const SearchModal = () => {
               <button
                 key={tag}
                 onClick={() => setQuery(tag)}
-                className="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-rose-50 hover:text-[#7A0000] text-xs font-semibold text-slate-700 transition-colors"
+                className="btn-light py-1 px-3 text-xs rounded-full hover:text-[#7A0000] hover:border-[#7A0000]/40"
               >
                 {tag}
               </button>
@@ -101,7 +101,7 @@ export const SearchModal = () => {
                   className="w-14 h-14 object-contain rounded-xl bg-white p-1 border border-slate-200 flex-shrink-0"
                 />
                 <div>
-                  <span className="text-[10px] font-black uppercase text-amber-800 bg-amber-200 px-2 py-0.5 rounded-full">
+                  <span className="text-xs font-black uppercase text-amber-900 bg-amber-200 px-2 py-0.5 rounded-full">
                     Special 40% Deal on 2 Bottles
                   </span>
                   <h4 className="font-black text-slate-900 text-sm group-hover:text-[#7A0000] transition-colors mt-0.5">
@@ -113,7 +113,7 @@ export const SearchModal = () => {
 
               <div className="text-right flex-shrink-0">
                 <p className="text-sm font-black text-[#7A0000]">From ₹486.75</p>
-                <span className="text-[11px] text-brand-blue font-bold flex items-center justify-end space-x-0.5 group-hover:underline">
+                <span className="text-xs text-[#7A0000] font-bold flex items-center justify-end space-x-0.5 group-hover:underline">
                   <span>View Offers</span>
                   <ArrowRight className="w-3 h-3" />
                 </span>

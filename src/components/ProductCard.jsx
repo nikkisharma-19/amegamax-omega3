@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Star, ShoppingBag, Check } from 'lucide-react';
-import { useCart } from '../../context/CartContext';
-import { useUI } from '../../context/UIContext';
-import { PRODUCTS } from '../../data/products';
+import { useCart } from '../context/CartContext';
+import { useUI } from '../context/UIContext';
+import { PRODUCTS } from '../data/products';
 
 export const ProductCard = ({ product = PRODUCTS[0] }) => {
   const { addToCart } = useCart();
@@ -28,10 +28,10 @@ export const ProductCard = ({ product = PRODUCTS[0] }) => {
   return (
     <div className="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative">
       <div className="absolute top-4 left-4 right-4 flex items-start justify-between z-10 pointer-events-none">
-        <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-rose-100 text-[#7A0000]">
+        <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-[#7A0000]">
           {product.badge}
         </span>
-        <span className="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-amber-400 text-slate-900 shadow-xs ml-auto">
+        <span className="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-400 text-slate-900 shadow-xs ml-auto">
           SAVE {selectedVariant.discount}%
         </span>
       </div>
@@ -51,8 +51,8 @@ export const ProductCard = ({ product = PRODUCTS[0] }) => {
               <Star key={i} className="w-3.5 h-3.5 fill-current" />
             ))}
           </div>
-          <span className="font-bold text-slate-700">{product.rating}</span>
-          <span className="text-[11px] text-slate-400">({product.reviewCount} reviews)</span>
+          <span className="font-bold text-slate-600">{product.rating}</span>
+          <span className="text-xs text-slate-400">({product.reviewCount} reviews)</span>
         </div>
 
         <div>
@@ -73,7 +73,7 @@ export const ProductCard = ({ product = PRODUCTS[0] }) => {
               className={`p-2 rounded-xl text-xs font-bold text-left border transition-all ${
                 selectedVariantIndex === i
                   ? 'border-[#7A0000] bg-rose-50 text-[#7A0000]'
-                  : 'border-slate-200 text-slate-700 hover:bg-slate-50'
+                  : 'border-slate-200 text-slate-600 hover:bg-slate-50'
               }`}
             >
               <p>{v.size}</p>
@@ -85,7 +85,7 @@ export const ProductCard = ({ product = PRODUCTS[0] }) => {
         <button
           onClick={handleAddToCart}
           disabled={isAdding}
-          className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-[#8A0000] to-[#6A0000] text-white font-black text-sm shadow-md transition-all flex items-center justify-center space-x-2"
+          className="btn-primary w-full"
         >
           <ShoppingBag className="w-4 h-4" />
           <span>{isAdding ? 'Processing...' : `Order Now - ₹${selectedVariant.finalTotal.toFixed(2)}`}</span>

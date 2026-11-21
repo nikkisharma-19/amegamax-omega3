@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X, Search, Truck, CheckCircle2 } from 'lucide-react';
-import { useUI } from '../../context/UIContext';
+import { useUI } from '../context/UIContext';
 
 export const TrackOrderModal = () => {
   const { isTrackOrderOpen, setIsTrackOrderOpen, lastOrderDetails } = useUI();
@@ -45,7 +45,7 @@ export const TrackOrderModal = () => {
         {/* Header */}
         <div className="p-6 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <Truck className="w-5 h-5 text-brand-blue" />
+            <Truck className="w-5 h-5 text-[#7A0000]" />
             <h2 className="text-lg font-black text-slate-900">
               Track Your Amega Max Order
             </h2>
@@ -77,7 +77,7 @@ export const TrackOrderModal = () => {
               </div>
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-xl bg-[#7A0000] hover:bg-[#600000] text-white font-bold text-xs shadow-sm transition-colors"
+                className="btn-primary py-2.5 px-5 text-xs"
               >
                 Track
               </button>
@@ -125,8 +125,8 @@ export const TrackOrderModal = () => {
                       <p className={`font-bold ${stage.done ? 'text-slate-900' : 'text-slate-400'}`}>
                         {stage.label}
                       </p>
-                      <p className="text-slate-500 text-[11px]">{stage.desc}</p>
-                      <span className="text-[10px] text-slate-400 font-medium">{stage.time}</span>
+                      <p className="text-slate-500 text-xs">{stage.desc}</p>
+                      <span className="text-xs text-slate-400 font-medium">{stage.time}</span>
                     </div>
                   </div>
                 ))}
@@ -134,7 +134,7 @@ export const TrackOrderModal = () => {
             </div>
           ) : searched ? (
             <div className="py-8 text-center text-slate-500 text-xs space-y-2">
-              <p className="font-bold text-slate-700">No recent order found matching "{searchId}"</p>
+              <p className="font-bold text-slate-600">No recent order found matching "{searchId}"</p>
               <p>Place an order or check the mobile number used during checkout.</p>
             </div>
           ) : null}

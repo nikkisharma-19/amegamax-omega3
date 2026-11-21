@@ -1,7 +1,7 @@
 export const HEADER_TICKER = [
   {
     id: 1,
-    text: "🔥 Special Launch Offer: Buy 2 Bottles & Get 40% OFF (₹778.80 Total) + 100% FREE Express Delivery across India!",
+    text: "🔥 Special Launch Offer: Buy 2 Bottles & Get 40% OFF (₹778.80 Total) + 100% Free Express Delivery across India!",
     linkText: "Claim 40% Deal",
     categoryFilter: "all",
     bgColor: "#7A0000"
@@ -49,7 +49,7 @@ export const GIFT_TIERS = {
   },
   tier2: {
     threshold: 778,
-    name: "Max 40% Quantity Discount + FREE Express Delivery",
+    name: "Max 40% Quantity Discount + Free Express Delivery",
     tag: "40% OFF + FREE SHIPPING",
     value: 568
   }

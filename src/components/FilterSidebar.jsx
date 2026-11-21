@@ -1,5 +1,5 @@
 import React from 'react';
-import { CATEGORIES } from '../../data/products';
+import { CATEGORIES } from '../data/products';
 import { Filter, Check } from 'lucide-react';
 
 export const FilterSidebar = ({ selectedCategory, onSelectCategory, selectedBenefit, onSelectBenefit }) => {
@@ -19,7 +19,7 @@ export const FilterSidebar = ({ selectedCategory, onSelectCategory, selectedBene
       
       {/* Title */}
       <div className="flex items-center space-x-2 pb-4 border-b border-slate-100">
-        <Filter className="w-4 h-4 text-brand-pink" />
+        <Filter className="w-4 h-4 text-[#7A0000]" />
         <h3 className="font-black text-slate-900 text-sm uppercase tracking-wider">
           Filter Catalog
         </h3>
@@ -40,7 +40,7 @@ export const FilterSidebar = ({ selectedCategory, onSelectCategory, selectedBene
                 className={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between transition-colors ${
                   isSelected
                     ? 'bg-brand-pink text-white shadow-xs'
-                    : 'text-slate-700 hover:bg-slate-50'
+                    : 'text-slate-600 hover:bg-slate-50'
                 }`}
               >
                 <span>{cat.label}</span>
@@ -66,7 +66,7 @@ export const FilterSidebar = ({ selectedCategory, onSelectCategory, selectedBene
                 className={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between transition-colors ${
                   isSelected
                     ? 'bg-brand-navy text-white shadow-xs'
-                    : 'text-slate-700 hover:bg-slate-50'
+                    : 'text-slate-600 hover:bg-slate-50'
                 }`}
               >
                 <span className="truncate">{b.label}</span>

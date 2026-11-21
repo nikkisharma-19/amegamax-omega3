@@ -12,8 +12,8 @@ import {
   Zap,
   Tag
 } from 'lucide-react';
-import { useUI } from '../../context/UIContext';
-import { useCart } from '../../context/CartContext';
+import { useUI } from '../context/UIContext';
+import { useCart } from '../context/CartContext';
 
 export const Navbar = () => {
   const {
@@ -53,7 +53,7 @@ export const Navbar = () => {
           <div className="flex items-center space-x-3">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none"
+              className="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -84,7 +84,7 @@ export const Navbar = () => {
           </div>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden lg:flex items-center space-x-1 font-semibold text-sm text-slate-700">
+          <div className="hidden lg:flex items-center space-x-1 font-semibold text-sm text-slate-600">
             
             <button
               onClick={() => {
@@ -119,9 +119,9 @@ export const Navbar = () => {
 
             <button
               onClick={() => setIsQuizOpen(true)}
-              className="flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-slate-700 font-semibold hover:text-[#7A0000] hover:bg-rose-50 transition-colors group"
+              className="flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-slate-600 font-semibold hover:text-[#7A0000] hover:bg-rose-50 transition-colors group"
             >
-              <Sparkles className="w-4 h-4 text-amber-500 group-hover:rotate-12 transition-transform" />
+              <Sparkles className="w-4 h-4 text-amber-400 group-hover:rotate-12 transition-transform" />
               <span>Dosage Calculator</span>
             </button>
 
@@ -156,9 +156,9 @@ export const Navbar = () => {
             {/* Track Order */}
             <button
               onClick={() => setIsTrackOrderOpen(true)}
-              className="flex items-center space-x-1 px-3 py-2 rounded-xl text-slate-600 hover:text-brand-blue hover:bg-blue-50 transition-colors text-xs font-bold"
+              className="flex items-center space-x-1 px-3 py-2 rounded-xl text-slate-600 hover:text-[#7A0000] hover:bg-blue-50 transition-colors text-xs font-bold"
             >
-              <Truck className="w-4 h-4 text-brand-blue" />
+              <Truck className="w-4 h-4 text-[#7A0000]" />
               <span>Track Order</span>
             </button>
           </div>
@@ -178,7 +178,7 @@ export const Navbar = () => {
             {/* User Account / Login */}
             <button
               onClick={() => setIsAuthOpen(true)}
-              className="p-2 rounded-full text-slate-700 hover:bg-slate-100 hover:text-[#7A0000] transition-colors relative"
+              className="p-2 rounded-full text-slate-600 hover:bg-slate-100 hover:text-[#7A0000] transition-colors relative"
               aria-label="User Account"
             >
               <User className="w-5 h-5" />
@@ -195,7 +195,7 @@ export const Navbar = () => {
             >
               <ShoppingCart className="w-5 h-5" />
               {totalItemsCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 bg-amber-400 text-slate-950 text-[11px] font-black w-5 h-5 rounded-full flex items-center justify-center shadow border-2 border-white animate-bounce">
+                <span className="absolute -top-1.5 -right-1.5 bg-amber-400 text-slate-900 text-xs font-black w-5 h-5 rounded-full flex items-center justify-center shadow border-2 border-white animate-bounce">
                   {totalItemsCount}
                 </span>
               )}
@@ -218,13 +218,13 @@ export const Navbar = () => {
                 setActiveTab('home');
                 setMobileMenuOpen(false);
               }}
-              className="w-full text-left py-2.5 px-3 rounded-xl text-slate-800 hover:bg-slate-50"
+              className="w-full text-left py-2.5 px-3 rounded-xl text-slate-900 hover:bg-slate-50"
             >
               Home
             </button>
             <button
               onClick={() => scrollToSection('benefits-section')}
-              className="w-full text-left py-2.5 px-3 rounded-xl text-slate-800 hover:bg-slate-50"
+              className="w-full text-left py-2.5 px-3 rounded-xl text-slate-900 hover:bg-slate-50"
             >
               Health Benefits
             </button>
@@ -233,7 +233,7 @@ export const Navbar = () => {
               className="w-full text-left py-2.5 px-3 rounded-xl text-[#7A0000] font-bold hover:bg-rose-50 flex items-center justify-between"
             >
               <span>Omega-3 Pricing & Offers</span>
-              <span className="text-[10px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">
+              <span className="text-xs bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">
                 40% OFF
               </span>
             </button>
@@ -242,9 +242,9 @@ export const Navbar = () => {
                 setIsQuizOpen(true);
                 setMobileMenuOpen(false);
               }}
-              className="w-full text-left py-2.5 px-3 rounded-xl text-slate-800 hover:bg-slate-50 flex items-center space-x-2"
+              className="w-full text-left py-2.5 px-3 rounded-xl text-slate-900 hover:bg-slate-50 flex items-center space-x-2"
             >
-              <Sparkles className="w-4 h-4 text-amber-500" />
+              <Sparkles className="w-4 h-4 text-amber-400" />
               <span>Personalized Dosage Calculator</span>
             </button>
             <button
@@ -252,7 +252,7 @@ export const Navbar = () => {
                 setActiveTab('about');
                 setMobileMenuOpen(false);
               }}
-              className="w-full text-left py-2.5 px-3 rounded-xl text-slate-800 hover:bg-slate-50"
+              className="w-full text-left py-2.5 px-3 rounded-xl text-slate-900 hover:bg-slate-50"
             >
               About Amega Max & Purity Science
             </button>
@@ -261,7 +261,7 @@ export const Navbar = () => {
                 setActiveTab('faq');
                 setMobileMenuOpen(false);
               }}
-              className="w-full text-left py-2.5 px-3 rounded-xl text-slate-800 hover:bg-slate-50"
+              className="w-full text-left py-2.5 px-3 rounded-xl text-slate-900 hover:bg-slate-50"
             >
               Frequently Asked Questions (FAQ)
             </button>
@@ -270,7 +270,7 @@ export const Navbar = () => {
                 setIsTrackOrderOpen(true);
                 setMobileMenuOpen(false);
               }}
-              className="w-full text-left py-2.5 px-3 rounded-xl text-brand-blue font-bold hover:bg-blue-50 flex items-center space-x-2"
+              className="w-full text-left py-2.5 px-3 rounded-xl text-[#7A0000] font-bold hover:bg-blue-50 flex items-center space-x-2"
             >
               <Truck className="w-4 h-4" />
               <span>Track Your Order</span>

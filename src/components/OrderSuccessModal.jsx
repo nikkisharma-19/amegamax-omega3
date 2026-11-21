@@ -1,6 +1,6 @@
 import React from 'react';
 import { CheckCircle2, Truck, X, Phone, Mail } from 'lucide-react';
-import { useUI } from '../../context/UIContext';
+import { useUI } from '../context/UIContext';
 
 export const OrderSuccessModal = () => {
   const { lastOrderDetails, isOrderSuccessOpen, closeOrderSuccess, setIsTrackOrderOpen, setActiveTab } = useUI();
@@ -29,7 +29,7 @@ export const OrderSuccessModal = () => {
             <CheckCircle2 className="w-10 h-10" />
           </div>
 
-          <span className="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black uppercase tracking-wider">
+          <span className="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-black uppercase tracking-wider">
             Order Confirmed
           </span>
 
@@ -53,12 +53,12 @@ export const OrderSuccessModal = () => {
 
             <div className="flex justify-between text-slate-600">
               <span>Delivery To:</span>
-              <span className="font-semibold text-slate-800">{lastOrderDetails.customer.name} ({lastOrderDetails.customer.pincode})</span>
+              <span className="font-semibold text-slate-900">{lastOrderDetails.customer.name} ({lastOrderDetails.customer.pincode})</span>
             </div>
 
             <div className="flex justify-between text-slate-600">
               <span>Payment Mode:</span>
-              <span className="font-semibold text-slate-800">{lastOrderDetails.paymentMethod}</span>
+              <span className="font-semibold text-slate-900">{lastOrderDetails.paymentMethod}</span>
             </div>
 
             <div className="flex justify-between text-slate-900 font-extrabold pt-2 border-t border-slate-100 text-sm">
@@ -79,7 +79,7 @@ export const OrderSuccessModal = () => {
                 closeOrderSuccess();
                 setIsTrackOrderOpen(true);
               }}
-              className="w-full py-3.5 rounded-2xl bg-[#7A0000] hover:bg-[#600000] text-white font-bold text-xs sm:text-sm shadow-md flex items-center justify-center space-x-2 transition-all"
+              className="btn-primary w-full text-xs sm:text-sm"
             >
               <Truck className="w-4 h-4" />
               <span>Track Live Delivery Status</span>
@@ -90,7 +90,7 @@ export const OrderSuccessModal = () => {
                 closeOrderSuccess();
                 setActiveTab('home');
               }}
-              className="w-full py-3 rounded-2xl bg-white border border-slate-200 text-slate-700 font-bold text-xs hover:bg-slate-100 transition-colors"
+              className="btn-light w-full"
             >
               Return to Home
             </button>

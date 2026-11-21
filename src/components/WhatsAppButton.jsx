@@ -15,12 +15,12 @@ export const WhatsAppButton = () => {
       
       {/* Floating Interactive Speech Bubble Tooltip */}
       {showTooltip && (
-        <div className="mb-3 max-w-xs bg-white text-slate-800 p-3 rounded-2xl shadow-2xl border border-emerald-100 flex items-start space-x-2 animate-in fade-in slide-in-from-bottom-3 duration-300">
+        <div className="mb-3 max-w-xs bg-white text-slate-900 p-3 rounded-2xl shadow-2xl border border-emerald-100 flex items-start space-x-2 animate-in fade-in slide-in-from-bottom-3 duration-300">
           <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 mt-1 flex-shrink-0 animate-ping"></div>
           <div className="flex-1 pr-1">
             <p className="text-xs font-black text-slate-900 flex items-center justify-between">
               <span>Amega Max Support</span>
-              <span className="text-[10px] text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-full font-bold ml-1">
+              <span className="text-xs text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-full font-bold ml-1">
                 Online
               </span>
             </p>
@@ -65,7 +65,7 @@ export const WhatsAppButton = () => {
           <span className="text-xs font-black tracking-wide leading-none">
             Chat on WhatsApp
           </span>
-          <span className="text-[10px] text-emerald-100 font-medium leading-tight mt-0.5">
+          <span className="text-xs text-slate-300 font-medium leading-tight mt-0.5">
             Instant Support & Orders
           </span>
         </div>

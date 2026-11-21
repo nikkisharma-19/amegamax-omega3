@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { X, ShieldCheck, CheckCircle2, Phone, Mail, User as UserIcon } from 'lucide-react';
-import { useUI } from '../../context/UIContext';
-import { useCart } from '../../context/CartContext';
+import { useUI } from '../context/UIContext';
+import { useCart } from '../context/CartContext';
 
 export const AuthModal = () => {
   const { isAuthOpen, setIsAuthOpen, user, setUser, showToast, openCheckout } = useUI();
@@ -81,7 +81,7 @@ export const AuthModal = () => {
                 <CheckCircle2 className="w-8 h-8" />
               </div>
               <div>
-                <h3 className="text-xl font-bold text-slate-800">{user.name}</h3>
+                <h3 className="text-xl font-bold text-slate-900">{user.name}</h3>
                 <p className="text-xs text-slate-500">{user.contact}</p>
               </div>
               <div className="p-3 bg-slate-50 rounded-xl text-xs text-slate-600 space-y-1">
@@ -90,7 +90,7 @@ export const AuthModal = () => {
               </div>
               <button
                 onClick={handleLogout}
-                className="w-full py-3 rounded-xl bg-slate-100 hover:bg-red-50 text-red-600 font-bold text-sm transition-colors"
+                className="btn-light w-full text-red-500 hover:text-red-500 hover:bg-red-50 border-red-100"
               >
                 Sign Out
               </button>
@@ -98,7 +98,7 @@ export const AuthModal = () => {
           ) : step === 'input' ? (
             <form onSubmit={handleSendOtp} className="space-y-4">
               <div>
-                <h3 className="text-xl font-black text-slate-800">Sign In / Sign Up</h3>
+                <h3 className="text-xl font-black text-slate-900">Sign In / Sign Up</h3>
                 <p className="text-xs text-slate-500 mt-1">
                   Enter your mobile number or email for instant OTP verification
                 </p>
@@ -139,22 +139,22 @@ export const AuthModal = () => {
 
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-2xl bg-[#7A0000] hover:bg-[#600000] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all"
+                className="btn-primary w-full"
               >
                 Send Verification OTP →
               </button>
 
               <div className="flex items-center justify-center space-x-1.5 text-xs text-slate-500 text-center pt-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-500" />
+                <ShieldCheck className="w-4 h-4 text-emerald-600" />
                 <span>100% Safe & Secure Passwordless Login</span>
               </div>
             </form>
           ) : (
             <form onSubmit={handleVerifyOtp} className="space-y-4">
               <div>
-                <h3 className="text-xl font-black text-slate-800">Verify OTP</h3>
+                <h3 className="text-xl font-black text-slate-900">Verify OTP</h3>
                 <p className="text-xs text-slate-500 mt-1">
-                  Enter 4-digit code sent to <span className="font-bold text-slate-700">{phoneOrEmail}</span>
+                  Enter 4-digit code sent to <span className="font-bold text-slate-600">{phoneOrEmail}</span>
                 </p>
               </div>
 
@@ -172,7 +172,7 @@ export const AuthModal = () => {
 
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-2xl bg-[#7A0000] hover:bg-[#600000] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all"
+                className="btn-primary w-full"
               >
                 Verify & Continue →
               </button>
@@ -181,14 +181,14 @@ export const AuthModal = () => {
                 <button
                   type="button"
                   onClick={() => setStep('input')}
-                  className="text-slate-500 hover:text-slate-800"
+                  className="text-slate-500 hover:text-slate-900"
                 >
                   ← Change Number
                 </button>
                 <button
                   type="button"
                   onClick={() => showToast('New OTP sent: 1234', 'info')}
-                  className="text-brand-blue font-bold hover:underline"
+                  className="text-[#7A0000] font-bold hover:underline"
                 >
                   Resend OTP
                 </button>

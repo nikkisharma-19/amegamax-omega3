@@ -1,6 +1,6 @@
 import React from 'react';
 import { Heart, Zap, ShieldCheck, Eye, Sparkles, Activity, Check } from 'lucide-react';
-import { useUI } from '../../context/UIContext';
+import { useUI } from '../context/UIContext';
 
 export const CategoryTiles = () => {
   const { openCheckout } = useUI();
@@ -12,7 +12,7 @@ export const CategoryTiles = () => {
       tagline: '360mg EPA for Healthy Arteries & Normal Cholesterol',
       desc: 'Clinical EPA helps maintain optimal blood triglyceride levels, clear arterial flow, and healthy heart rhythm.',
       icon: Heart,
-      iconColor: 'text-rose-500',
+      iconColor: 'text-[#7A0000]',
       bgColor: 'bg-rose-50/80',
       borderColor: 'border-rose-100',
       badge: 'Clinically Studied'
@@ -23,7 +23,7 @@ export const CategoryTiles = () => {
       tagline: '240mg DHA for Mental Focus & Memory',
       desc: 'DHA constitutes 40% of brain polyunsaturated fatty acids, supporting neurotransmission, mental clarity, and focus.',
       icon: Zap,
-      iconColor: 'text-amber-500',
+      iconColor: 'text-amber-400',
       bgColor: 'bg-amber-50/80',
       borderColor: 'border-amber-100',
       badge: '40% Brain Lipids'
@@ -45,7 +45,7 @@ export const CategoryTiles = () => {
       tagline: 'Protects Retinal Cells against Digital Strain',
       desc: 'Nourishes photoreceptor cells in the retina to relieve dry eye syndrome, screen fatigue, and maintain clear vision.',
       icon: Eye,
-      iconColor: 'text-cyan-600',
+      iconColor: 'text-emerald-600',
       bgColor: 'bg-cyan-50/80',
       borderColor: 'border-cyan-100',
       badge: 'Retina Protection'
@@ -66,7 +66,7 @@ export const CategoryTiles = () => {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
           <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-amber-50 text-[#7A0000] border border-amber-200 text-xs font-bold">
-            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
             <span>Essential Daily Micronutrition</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
@@ -91,7 +91,7 @@ export const CategoryTiles = () => {
                     <div className="w-12 h-12 rounded-2xl bg-white shadow-xs flex items-center justify-center">
                       <Icon className={`w-6 h-6 ${b.iconColor}`} />
                     </div>
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider bg-white text-slate-700 px-2.5 py-1 rounded-full shadow-2xs border border-slate-200/60">
+                    <span className="text-xs font-bold tracking-wider bg-white text-slate-600 px-2.5 py-1 rounded-full shadow-2xs border border-slate-200/60">
                       {b.badge}
                     </span>
                   </div>
@@ -106,7 +106,7 @@ export const CategoryTiles = () => {
                   </p>
                 </div>
 
-                <div className="pt-4 mt-4 border-t border-slate-200/60 flex items-center text-xs font-semibold text-slate-700 space-x-1.5">
+                <div className="pt-4 mt-4 border-t border-slate-200/60 flex items-center text-xs font-semibold text-slate-600 space-x-1.5">
                   <Check className="w-4 h-4 text-emerald-600 flex-shrink-0" />
                   <span>100% Bioavailable Absorption</span>
                 </div>
@@ -128,7 +128,7 @@ export const CategoryTiles = () => {
 
           <button
             onClick={scrollToOffer}
-            className="px-6 py-3.5 rounded-2xl bg-[#7A0000] hover:bg-[#600000] text-white font-black text-xs sm:text-sm shadow-md transition-all flex items-center space-x-2 whitespace-nowrap border border-rose-800/40"
+            className="btn-primary whitespace-nowrap"
           >
             <span>Claim 40% Off Deal (2 Bottles)</span>
           </button>

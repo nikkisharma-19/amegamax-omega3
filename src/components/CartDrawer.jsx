@@ -13,9 +13,9 @@ import {
   CheckCircle2,
   Truck
 } from 'lucide-react';
-import { useCart } from '../../context/CartContext';
-import { useUI } from '../../context/UIContext';
-import { PRODUCTS } from '../../data/products';
+import { useCart } from '../context/CartContext';
+import { useUI } from '../context/UIContext';
+import { PRODUCTS } from '../data/products';
 
 export const CartDrawer = () => {
   const { isCartOpen, setIsCartOpen, openCheckout, showToast } = useUI();
@@ -89,15 +89,15 @@ export const CartDrawer = () => {
         {/* Dynamic Quantity Upgrade Milestone Banner */}
         <div className="p-4 bg-gradient-to-r from-rose-50 via-amber-50 to-rose-50 border-b border-rose-100 space-y-2">
           {totalBottles >= 2 ? (
-            <div className="flex items-center space-x-2 text-xs font-black text-emerald-800">
+            <div className="flex items-center space-x-2 text-xs font-black text-emerald-700">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
               <span>🎉 40% Max Discount & FREE Express Shipping Unlocked!</span>
             </div>
           ) : (
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs font-bold text-slate-800">
+              <div className="flex items-center justify-between text-xs font-bold text-slate-900">
                 <span className="flex items-center space-x-1">
-                  <Sparkles className="w-4 h-4 text-amber-500" />
+                  <Sparkles className="w-4 h-4 text-amber-400" />
                   <span>Add 1 more bottle to get <strong>40% OFF + FREE Delivery</strong></span>
                 </span>
                 <span className="text-[#7A0000] font-black">Save ₹568.20</span>
@@ -109,7 +109,7 @@ export const CartDrawer = () => {
 
               <button
                 onClick={handleAddSecondBottle}
-                className="w-full py-1.5 rounded-xl bg-[#7A0000] hover:bg-[#600000] text-white text-xs font-black shadow-xs transition-colors"
+                className="btn-primary w-full py-2 text-xs"
               >
                 + Add 2nd Bottle & Unlock 40% OFF + FREE Delivery
               </button>
@@ -125,7 +125,7 @@ export const CartDrawer = () => {
                 <ShoppingBag className="w-10 h-10" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-lg font-bold text-slate-800">Your cart is empty</h3>
+                <h3 className="text-lg font-bold text-slate-900">Your cart is empty</h3>
                 <p className="text-xs text-slate-500 max-w-xs mx-auto">
                   Fuel your daily heart, brain and joint vitality with Amega Max Omega-3.
                 </p>
@@ -136,7 +136,7 @@ export const CartDrawer = () => {
                   const el = document.getElementById('product-showcase');
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="px-6 py-3 rounded-full bg-[#7A0000] text-white font-bold text-xs hover:bg-[#600000] shadow-md transition-all"
+                className="btn-primary text-xs"
               >
                 Order Amega Max Omega-3 →
               </button>
@@ -154,7 +154,7 @@ export const CartDrawer = () => {
                   <h4 className="font-bold text-xs sm:text-sm text-slate-900 truncate">
                     {item.product.name}
                   </h4>
-                  <p className="text-[11px] text-[#7A0000] font-black">
+                  <p className="text-xs text-[#7A0000] font-black">
                     {item.variant.size} ({discountPercent}% OFF Applied)
                   </p>
 
@@ -162,7 +162,7 @@ export const CartDrawer = () => {
                     <span className="font-black text-[#7A0000] text-sm sm:text-base">
                       ₹{(item.variant.price * item.quantity).toFixed(2)}
                     </span>
-                    <span className="text-[11px] text-slate-400 line-through">
+                    <span className="text-xs text-slate-400 line-through">
                       ₹{(item.variant.originalPrice * item.quantity).toFixed(2)}
                     </span>
                   </div>
@@ -212,7 +212,7 @@ export const CartDrawer = () => {
           {items.length > 0 && (
             <div className="pt-4 space-y-2">
               <div className="p-3 bg-emerald-50 rounded-2xl border border-emerald-200 flex items-center justify-between text-xs">
-                <div className="flex items-center space-x-2 text-emerald-800 font-bold">
+                <div className="flex items-center space-x-2 text-emerald-700 font-bold">
                   <ShieldCheck className="w-4 h-4 text-emerald-600 flex-shrink-0" />
                   <span>100% Certified Molecular Distillation & Tamper-Proof Packaging</span>
                 </div>
@@ -230,7 +230,7 @@ export const CartDrawer = () => {
             <div>
               {appliedCoupon ? (
                 <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs">
-                  <div className="flex items-center space-x-1.5 text-emerald-800 font-bold">
+                  <div className="flex items-center space-x-1.5 text-emerald-700 font-bold">
                     <Tag className="w-3.5 h-3.5 text-emerald-600" />
                     <span>Coupon "{appliedCoupon.code}" Applied</span>
                   </div>
@@ -252,7 +252,7 @@ export const CartDrawer = () => {
                   />
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs hover:bg-slate-800 transition-colors"
+                    className="btn-dark py-2 text-xs"
                   >
                     Apply
                   </button>
@@ -264,7 +264,7 @@ export const CartDrawer = () => {
             <div className="space-y-1.5 text-xs text-slate-600 border-t border-slate-100 pt-3">
               <div className="flex justify-between">
                 <span>Base MRP ({totalBottles}x ₹649.00)</span>
-                <span className="font-semibold text-slate-800">₹{originalSubtotal.toFixed(2)}</span>
+                <span className="font-semibold text-slate-900">₹{originalSubtotal.toFixed(2)}</span>
               </div>
 
               {mrpSavings > 0 && (
@@ -300,17 +300,17 @@ export const CartDrawer = () => {
               </div>
             </div>
 
-            {/* Checkout Button - Standardized Brand Primary */}
+            {/* Checkout Button - Standardized Primary */}
             <button
               onClick={openCheckout}
-              className="w-full py-4 rounded-2xl bg-[#7A0000] hover:bg-[#600000] text-white font-black text-sm shadow-xl hover:shadow-2xl transition-all flex items-center justify-center space-x-2 border border-rose-900/40"
+              className="btn-primary w-full"
             >
               <span>Proceed to Checkout (₹{grandTotal.toFixed(2)})</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
             <div className="flex items-center justify-center space-x-1.5 text-xs text-slate-500 text-center">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
               <span>Safe & Encrypted 256-bit Checkout • Instant Dispatch in 24h</span>
             </div>
 

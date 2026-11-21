@@ -13,9 +13,9 @@ import {
   Droplet,
   Award
 } from 'lucide-react';
-import { useCart } from '../../context/CartContext';
-import { useUI } from '../../context/UIContext';
-import { PRODUCTS } from '../../data/products';
+import { useCart } from '../context/CartContext';
+import { useUI } from '../context/UIContext';
+import { PRODUCTS } from '../data/products';
 
 export const ProductCarousel = () => {
   const product = PRODUCTS[0];
@@ -57,14 +57,14 @@ export const ProductCarousel = () => {
         {/* Clean Header */}
         <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
           <div className="inline-flex items-center space-x-1.5 px-3.5 py-1 rounded-full bg-rose-50 text-[#7A0000] border border-rose-200 text-xs font-extrabold uppercase tracking-wider">
-            <Award className="w-3.5 h-3.5 text-amber-500" />
+            <Award className="w-3.5 h-3.5 text-amber-400" />
             <span>Special Direct Launch Pricing</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
             Amega Max Omega-3 Super Strength
           </h2>
           <p className="text-sm text-slate-600">
-            Choose your bottle package below. Orders of 2 or more bottles unlock <strong>40% OFF + 100% FREE Express Delivery</strong>.
+            Choose your bottle package below. Orders of 2 or more bottles unlock <strong>40% OFF + 100% Free Express Delivery</strong>.
           </p>
         </div>
 
@@ -114,18 +114,18 @@ export const ProductCarousel = () => {
               </div>
 
               {/* 3 Clean Quality Seals */}
-              <div className="grid grid-cols-3 gap-2 pt-2 text-center text-xs font-bold text-slate-700">
+              <div className="grid grid-cols-3 gap-2 pt-2 text-center text-xs font-bold text-slate-600">
                 <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 space-y-0.5">
-                  <Droplet className="w-4 h-4 text-cyan-600 mx-auto" />
-                  <p className="text-xs text-slate-800 font-semibold">1000mg Marine Oil</p>
+                  <Droplet className="w-4 h-4 text-emerald-600 mx-auto" />
+                  <p className="text-xs text-slate-900 font-semibold">1000mg Marine Oil</p>
                 </div>
                 <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 space-y-0.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-600 mx-auto" />
-                  <p className="text-xs text-slate-800 font-semibold">Molecularly Distilled</p>
+                  <p className="text-xs text-slate-900 font-semibold">Molecularly Distilled</p>
                 </div>
                 <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 space-y-0.5">
-                  <Sparkles className="w-4 h-4 text-amber-500 mx-auto" />
-                  <p className="text-xs text-slate-800 font-semibold">Zero Fishy Burps</p>
+                  <Sparkles className="w-4 h-4 text-amber-400 mx-auto" />
+                  <p className="text-xs text-slate-900 font-semibold">Zero Fishy Burps</p>
                 </div>
               </div>
 
@@ -193,7 +193,7 @@ export const ProductCarousel = () => {
 
                           <p className="text-xs text-slate-500 mt-0.5">
                             {variant.shippingFee === 0 ? (
-                              <strong className="text-emerald-700 font-bold">FREE Express Delivery</strong>
+                              <strong className="text-emerald-700 font-bold">Free Express Delivery</strong>
                             ) : (
                               <span>₹49 Standard Delivery</span>
                             )}
@@ -243,11 +243,11 @@ export const ProductCarousel = () => {
                 </div>
               </div>
 
-              {/* Action Button - Unified Brand Color */}
+              {/* Action Button - Standardized Primary */}
               <button
                 onClick={handleOrder}
                 disabled={isAdding}
-                className="w-full py-4 rounded-2xl bg-[#7A0000] hover:bg-[#600000] text-white font-black text-base shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 border border-rose-900/40"
+                className="btn-primary w-full"
               >
                 <ShoppingBag className="w-5 h-5" />
                 <span>
@@ -263,8 +263,8 @@ export const ProductCarousel = () => {
 
               {/* Pincode Estimator - Spacious, Accessible 48px+ interactive elements */}
               <div className="pt-3 border-t border-slate-100 space-y-2">
-                <div className="flex items-center space-x-1.5 text-xs font-bold text-slate-700">
-                  <Truck className="w-4 h-4 text-brand-blue" />
+                <div className="flex items-center space-x-1.5 text-xs font-bold text-slate-600">
+                  <Truck className="w-4 h-4 text-[#7A0000]" />
                   <span>Check Delivery Date to Your Pincode:</span>
                 </div>
                 <form onSubmit={handlePincodeCheck} className="flex gap-2">
@@ -278,7 +278,7 @@ export const ProductCarousel = () => {
                   />
                   <button
                     type="submit"
-                    className="h-12 px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-colors flex items-center justify-center"
+                    className="btn-dark h-12"
                   >
                     Check
                   </button>

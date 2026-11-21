@@ -11,9 +11,9 @@ import {
   Award,
   Truck
 } from 'lucide-react';
-import { useUI } from '../../context/UIContext';
-import { useCart } from '../../context/CartContext';
-import { PRODUCTS } from '../../data/products';
+import { useUI } from '../context/UIContext';
+import { useCart } from '../context/CartContext';
+import { PRODUCTS } from '../data/products';
 
 export const HERO_SLIDES = [
   {
@@ -45,7 +45,7 @@ export const HERO_SLIDES = [
   {
     id: 'bundle-offer',
     badge: 'Special Direct Launch Offer',
-    tag: 'FREE Express Delivery',
+    tag: 'Free Express Delivery',
     title: 'Buy 2 Bottles & Save 40% + Free Shipping',
     subtitle: 'Get 120 softgels for just ₹778.80 (Regular MRP ₹1,298). Complete 4-month continuous cardiovascular, cognitive and joint mobility support.',
     ctaText: 'Claim 40% Off Deal (₹778.80)',
@@ -112,9 +112,9 @@ export const HeroSlider = () => {
             <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
               
               <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border border-white/15 shadow-sm">
-                <Sparkles className="w-4 h-4 text-amber-300" />
+                <Sparkles className="w-4 h-4 text-amber-400" />
                 <span>{slide.badge}</span>
-                <span className="bg-amber-400 text-slate-950 text-xs uppercase font-black px-2.5 py-0.5 rounded-full ml-1">
+                <span className="bg-amber-400 text-slate-900 text-xs font-bold px-2.5 py-1 rounded-full ml-1">
                   {slide.tag}
                 </span>
               </div>
@@ -123,12 +123,12 @@ export const HeroSlider = () => {
                 {slide.title}
               </h1>
 
-              <p className="text-sm sm:text-base lg:text-lg text-slate-200 font-normal max-w-xl mx-auto lg:mx-0 leading-relaxed">
+              <p className="text-sm sm:text-base lg:text-lg text-slate-300 font-normal max-w-xl mx-auto lg:mx-0 leading-relaxed">
                 {slide.subtitle}
               </p>
 
               {/* Key Bullet Highlights */}
-              <div className="grid grid-cols-2 gap-2.5 pt-2 max-w-lg mx-auto lg:mx-0 text-xs sm:text-sm font-semibold text-slate-200">
+              <div className="grid grid-cols-2 gap-2.5 pt-2 max-w-lg mx-auto lg:mx-0 text-xs sm:text-sm font-semibold text-slate-300">
                 {slide.keyPoints.map((point, i) => (
                   <div key={i} className="flex items-center space-x-2">
                     <CheckCircle2 className="w-4 h-4 text-amber-400 flex-shrink-0" />
@@ -137,11 +137,11 @@ export const HeroSlider = () => {
                 ))}
               </div>
 
-              {/* CTAs - Standardized High-Contrast Brand Color */}
+              {/* CTAs - Standardized 5 Button Variants */}
               <div className="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start space-y-3 sm:space-y-0 sm:space-x-4">
                 <button
                   onClick={() => handleAction('buy-now')}
-                  className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-[#7A0000] hover:bg-[#600000] text-white font-black text-sm sm:text-base shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 border border-rose-800/40"
+                  className="btn-primary w-full sm:w-auto"
                 >
                   <span>{slide.ctaText}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -149,7 +149,7 @@ export const HeroSlider = () => {
 
                 <button
                   onClick={() => scrollToSection('product-showcase')}
-                  className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm backdrop-blur-md border border-white/20 transition-colors flex items-center justify-center space-x-1.5"
+                  className="btn-secondary w-full sm:w-auto"
                 >
                   <span>{slide.secondaryCta}</span>
                 </button>
@@ -158,12 +158,12 @@ export const HeroSlider = () => {
               {/* Trust Badges Bar */}
               <div className="pt-3 flex items-center justify-center lg:justify-start space-x-4 sm:space-x-6 text-xs text-slate-300 border-t border-white/10">
                 <div className="flex items-center space-x-1.5">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                  <ShieldCheck className="w-4 h-4 text-emerald-600" />
                   <span>GMP Certified</span>
                 </div>
                 <span>•</span>
                 <div className="flex items-center space-x-1.5">
-                  <Truck className="w-4 h-4 text-cyan-400" />
+                  <Truck className="w-4 h-4 text-slate-300" />
                   <span>Free Express Delivery on 2+</span>
                 </div>
                 <span>•</span>

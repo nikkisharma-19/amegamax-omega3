@@ -1,30 +1,30 @@
 import React from 'react';
 import { CartProvider } from './context/CartContext';
 import { UIProvider, useUI } from './context/UIContext';
-import { HeaderBanner } from './components/common/HeaderBanner';
-import { Navbar } from './components/common/Navbar';
-import { Footer } from './components/common/Footer';
-import { SearchModal } from './components/common/SearchModal';
-import { AuthModal } from './components/common/AuthModal';
-import { Toast } from './components/common/Toast';
+import { HeaderBanner } from './components/HeaderBanner';
+import { Navbar } from './components/Navbar';
+import { Footer } from './components/Footer';
+import { SearchModal } from './components/SearchModal';
+import { AuthModal } from './components/AuthModal';
+import { Toast } from './components/Toast';
 
-import { HeroSlider } from './components/home/HeroSlider';
-import { CategoryTiles } from './components/home/CategoryTiles';
-import { ProductCarousel } from './components/home/ProductCarousel';
-import { BrandUsps } from './components/home/BrandUsps';
-import { NutritionQuizBanner } from './components/home/NutritionQuizBanner';
-import { BlogSection } from './components/home/BlogSection';
+import { HeroSlider } from './components/HeroSlider';
+import { CategoryTiles } from './components/CategoryTiles';
+import { ProductCarousel } from './components/ProductCarousel';
+import { BrandUsps } from './components/BrandUsps';
+import { NutritionQuizBanner } from './components/NutritionQuizBanner';
+import { BlogSection } from './components/BlogSection';
 
-import { ProductGrid } from './components/shop/ProductGrid';
-import { ProductDetailModal } from './components/shop/ProductDetailModal';
-import { CartDrawer } from './components/cart/CartDrawer';
-import { NutritionQuizModal } from './components/quiz/NutritionQuizModal';
-import { CheckoutModal } from './components/checkout/CheckoutModal';
-import { OrderSuccessModal } from './components/checkout/OrderSuccessModal';
-import { TrackOrderModal } from './components/pages/TrackOrderModal';
-import { AboutUsModal } from './components/pages/AboutUsModal';
-import { FaqSection } from './components/pages/FaqSection';
-import { WhatsAppButton } from './components/common/WhatsAppButton';
+import { ProductGrid } from './components/ProductGrid';
+import { ProductDetailModal } from './components/ProductDetailModal';
+import { CartDrawer } from './components/CartDrawer';
+import { NutritionQuizModal } from './components/NutritionQuizModal';
+import { CheckoutModal } from './components/CheckoutModal';
+import { OrderSuccessModal } from './components/OrderSuccessModal';
+import { TrackOrderModal } from './components/TrackOrderModal';
+import { AboutUsModal } from './components/AboutUsModal';
+import { FaqSection } from './components/FaqSection';
+import { WhatsAppButton } from './components/WhatsAppButton';
 
 const MainLayout = () => {
   const { activeTab } = useUI();
