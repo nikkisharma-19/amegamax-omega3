@@ -16,17 +16,17 @@ import {
 import { useCart } from '../context/CartContext';
 import { useUI } from '../context/UIContext';
 import { PRODUCTS } from '../data/products';
+import { redirectToWhatsAppOrder } from '../config/whatsapp';
 
 export const ProductCarousel = () => {
   const product = PRODUCTS[0];
   const { addToCart } = useCart();
-  const { openCheckout, showToast } = useUI();
+  const { user } = useUI();
 
   const [selectedVariantIndex, setSelectedVariantIndex] = useState(1); // Default to 2-bottle 40% offer (index 1)
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [pincode, setPincode] = useState('');
   const [pincodeStatus, setPincodeStatus] = useState(null);
-  const [isAdding, setIsAdding] = useState(false);
 
   const selectedVariant = product.variants[selectedVariantIndex];
 
@@ -40,14 +40,13 @@ export const ProductCarousel = () => {
   };
 
   const handleOrder = () => {
-    setIsAdding(true);
     addToCart(product, selectedVariant, 1);
-    showToast(`Added ${selectedVariant.size} to cart with ${selectedVariant.discount}% discount!`, 'success');
-
-    setTimeout(() => {
-      setIsAdding(false);
-      openCheckout();
-    }, 250);
+    redirectToWhatsAppOrder({
+      product,
+      variant: selectedVariant,
+      quantity: 1,
+      user
+    });
   };
 
   return (
@@ -246,19 +245,18 @@ export const ProductCarousel = () => {
               {/* Action Button - Standardized Primary */}
               <button
                 onClick={handleOrder}
-                disabled={isAdding}
                 className="btn-primary w-full"
               >
                 <ShoppingBag className="w-5 h-5" />
                 <span>
-                  {isAdding ? 'Processing...' : `Order Now - ₹${selectedVariant.finalTotal.toFixed(2)}`}
+                  {`Order Now - ₹${selectedVariant.finalTotal.toFixed(2)}`}
                 </span>
                 <ArrowRight className="w-4 h-4 ml-1" />
               </button>
 
               <div className="flex items-center justify-center space-x-1.5 text-xs text-slate-500 text-center">
                 <Lock className="w-3.5 h-3.5 text-emerald-600" />
-                <span>256-bit Encrypted Checkout • Instant UPI QR, Card & COD Supported</span>
+                <span>Instant WhatsApp Ordering • Direct Confirmation & Fast Dispatch</span>
               </div>
 
               {/* Pincode Estimator - Spacious, Accessible 48px+ interactive elements */}

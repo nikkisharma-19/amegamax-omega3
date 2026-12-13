@@ -18,20 +18,19 @@ import {
 import { useUI } from '../context/UIContext';
 import { useCart } from '../context/CartContext';
 import { PRODUCTS } from '../data/products';
+import { redirectToWhatsAppOrder } from '../config/whatsapp';
 
 export const ProductDetailModal = () => {
-  const { selectedProductForDetail, closeProductDetail, showToast, openCheckout } = useUI();
+  const { selectedProductForDetail, closeProductDetail, user } = useUI();
   const { addToCart } = useCart();
-
-  const product = selectedProductForDetail || PRODUCTS[0];
-  if (!selectedProductForDetail) return null;
 
   const [selectedVariantIndex, setSelectedVariantIndex] = useState(1); // Default to 2 bottles
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [pincode, setPincode] = useState('');
   const [pincodeStatus, setPincodeStatus] = useState(null);
-  const [activeTab, setActiveTab] = useState('nutrition');
-  const [isAdding, setIsAdding] = useState(false);
+
+  const product = selectedProductForDetail || PRODUCTS[0];
+  if (!selectedProductForDetail) return null;
 
   const selectedVariant = product.variants[selectedVariantIndex];
 
@@ -45,15 +44,14 @@ export const ProductDetailModal = () => {
   };
 
   const handleAddToCart = () => {
-    setIsAdding(true);
     addToCart(product, selectedVariant, 1);
-    showToast(`Added ${selectedVariant.size} to cart with ${selectedVariant.discount}% OFF!`, 'success');
-
-    setTimeout(() => {
-      setIsAdding(false);
-      closeProductDetail();
-      openCheckout();
-    }, 300);
+    closeProductDetail();
+    redirectToWhatsAppOrder({
+      product,
+      variant: selectedVariant,
+      quantity: 1,
+      user
+    });
   };
 
   return (
@@ -181,11 +179,10 @@ export const ProductDetailModal = () => {
               {/* CTA */}
               <button
                 onClick={handleAddToCart}
-                disabled={isAdding}
                 className="btn-primary w-full"
               >
                 <ShoppingBag className="w-4 h-4" />
-                <span>{isAdding ? 'Processing...' : `Order Now (₹${selectedVariant.finalTotal.toFixed(2)})`}</span>
+                <span>{`Order Now (₹${selectedVariant.finalTotal.toFixed(2)})`}</span>
               </button>
 
               {/* Pincode Checker */}

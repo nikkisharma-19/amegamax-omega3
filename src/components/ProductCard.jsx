@@ -3,26 +3,25 @@ import { Star, ShoppingBag, Check } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useUI } from '../context/UIContext';
 import { PRODUCTS } from '../data/products';
+import { redirectToWhatsAppOrder } from '../config/whatsapp';
 
 export const ProductCard = ({ product = PRODUCTS[0] }) => {
   const { addToCart } = useCart();
-  const { openCheckout, showToast } = useUI();
+  const { user } = useUI();
 
   const [selectedVariantIndex, setSelectedVariantIndex] = useState(1);
-  const [isAdding, setIsAdding] = useState(false);
 
   const selectedVariant = product.variants[selectedVariantIndex];
 
   const handleAddToCart = (e) => {
     e.stopPropagation();
-    setIsAdding(true);
     addToCart(product, selectedVariant, 1);
-    showToast(`Added ${selectedVariant.size} to cart!`, 'success');
-
-    setTimeout(() => {
-      setIsAdding(false);
-      openCheckout();
-    }, 300);
+    redirectToWhatsAppOrder({
+      product,
+      variant: selectedVariant,
+      quantity: 1,
+      user
+    });
   };
 
   return (
@@ -84,11 +83,10 @@ export const ProductCard = ({ product = PRODUCTS[0] }) => {
 
         <button
           onClick={handleAddToCart}
-          disabled={isAdding}
           className="btn-primary w-full"
         >
           <ShoppingBag className="w-4 h-4" />
-          <span>{isAdding ? 'Processing...' : `Order Now - ₹${selectedVariant.finalTotal.toFixed(2)}`}</span>
+          <span>{`Order Now - ₹${selectedVariant.finalTotal.toFixed(2)}`}</span>
         </button>
       </div>
     </div>

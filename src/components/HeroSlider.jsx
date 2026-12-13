@@ -14,6 +14,7 @@ import {
 import { useUI } from '../context/UIContext';
 import { useCart } from '../context/CartContext';
 import { PRODUCTS } from '../data/products';
+import { redirectToWhatsAppOrder } from '../config/whatsapp';
 
 export const HERO_SLIDES = [
   {
@@ -60,7 +61,7 @@ export const HERO_SLIDES = [
 export const HeroSlider = () => {
   const [current, setCurrent] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const { openCheckout, showToast } = useUI();
+  const { user } = useUI();
   const { addToCart } = useCart();
 
   const product = PRODUCTS[0];
@@ -81,8 +82,12 @@ export const HeroSlider = () => {
       : product.variants[0]; // 1 bottle
 
     addToCart(product, selectedVariant, 1);
-    showToast(`Added ${selectedVariant.size} to your cart (${selectedVariant.discount}% OFF applied!)`, 'success');
-    openCheckout();
+    redirectToWhatsAppOrder({
+      product,
+      variant: selectedVariant,
+      quantity: 1,
+      user
+    });
   };
 
   const scrollToSection = (id) => {

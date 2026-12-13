@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Search, Truck, CheckCircle2 } from 'lucide-react';
 import { useUI } from '../context/UIContext';
+import { trackOrderFromSupabase } from '../config/supabase';
 
 export const TrackOrderModal = () => {
   const { isTrackOrderOpen, setIsTrackOrderOpen, lastOrderDetails } = useUI();
@@ -10,17 +11,27 @@ export const TrackOrderModal = () => {
 
   if (!isTrackOrderOpen) return null;
 
-  const handleSearch = (e) => {
+  const handleSearch = async (e) => {
     e.preventDefault();
     setSearched(true);
+    const trimmed = searchId.trim();
+
+    // Check Supabase first if configured
+    const remoteOrder = await trackOrderFromSupabase(trimmed);
+    if (remoteOrder) {
+      setSearchedOrder(remoteOrder);
+      return;
+    }
+
+    // Fall back to local browser order records
     try {
       const orders = JSON.parse(localStorage.getItem('amegamax_orders') || '[]');
       const found = orders.find(
         (o) =>
-          o.orderId.toLowerCase() === searchId.trim().toLowerCase() ||
-          o.customer.phone.includes(searchId.trim())
+          o.orderId?.toLowerCase() === trimmed.toLowerCase() ||
+          o.customer?.phone?.includes(trimmed)
       );
-      setSearchedOrder(found || (lastOrderDetails?.orderId.includes(searchId) ? lastOrderDetails : null));
+      setSearchedOrder(found || (lastOrderDetails?.orderId?.includes(trimmed) ? lastOrderDetails : null));
     } catch {
       setSearchedOrder(lastOrderDetails);
     }

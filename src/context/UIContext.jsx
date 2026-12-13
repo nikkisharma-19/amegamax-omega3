@@ -66,14 +66,8 @@ export const UIProvider = ({ children }) => {
     setSelectedProductForDetail(null);
   };
 
-  // Enforce Sign In / Log In before opening checkout
   const openCheckout = () => {
     setIsCartOpen(false);
-    if (!user) {
-      showToast('Please sign in with your mobile number to proceed to checkout.', 'info');
-      setIsAuthOpen(true);
-      return;
-    }
     setIsCheckoutOpen(true);
   };
 

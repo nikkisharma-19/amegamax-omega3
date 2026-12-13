@@ -17,9 +17,10 @@ import confetti from 'canvas-confetti';
 import { useUI } from '../context/UIContext';
 import { useCart } from '../context/CartContext';
 import { PRODUCTS } from '../data/products';
+import { redirectToWhatsAppOrder } from '../config/whatsapp';
 
 export const NutritionQuizModal = () => {
-  const { isQuizOpen, setIsQuizOpen, showToast, openCheckout } = useUI();
+  const { isQuizOpen, setIsQuizOpen, user } = useUI();
   const { addToCart } = useCart();
 
   const [step, setStep] = useState(1);
@@ -53,10 +54,14 @@ export const NutritionQuizModal = () => {
 
   const handleAddRecommendedToCart = () => {
     addToCart(product, recommendedVariant, 1);
-    showToast(`Added 2-Bottle Recommended Pack to Cart (40% OFF + FREE Delivery)!`, 'success');
     setIsQuizOpen(false);
     setStep(1);
-    openCheckout();
+    redirectToWhatsAppOrder({
+      product,
+      variant: recommendedVariant,
+      quantity: 1,
+      user
+    });
   };
 
   return (

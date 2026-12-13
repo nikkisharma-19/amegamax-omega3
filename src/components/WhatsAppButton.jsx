@@ -1,14 +1,13 @@
 import React, { useState } from 'react';
 import { MessageCircle, X } from 'lucide-react';
+import { buildWhatsAppUrl } from '../config/whatsapp';
 
 export const WhatsAppButton = () => {
   const [showTooltip, setShowTooltip] = useState(true);
 
-  const phoneNumber = '919413304333';
-  const prefilledMessage = encodeURIComponent(
+  const whatsappUrl = buildWhatsAppUrl(
     'Hi Amega Max, I have a question regarding Amega Max Omega-3 Super Strength (Offer: 2 Bottles @ ₹778.80). Please assist me!'
   );
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${prefilledMessage}`;
 
   return (
     <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end pointer-events-auto select-none">

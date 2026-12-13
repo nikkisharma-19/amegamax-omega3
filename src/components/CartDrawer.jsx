@@ -16,9 +16,10 @@ import {
 import { useCart } from '../context/CartContext';
 import { useUI } from '../context/UIContext';
 import { PRODUCTS } from '../data/products';
+import { redirectCartToWhatsApp } from '../config/whatsapp';
 
 export const CartDrawer = () => {
-  const { isCartOpen, setIsCartOpen, openCheckout, showToast } = useUI();
+  const { isCartOpen, setIsCartOpen, user, showToast } = useUI();
   const {
     items,
     removeFromCart,
@@ -61,6 +62,20 @@ export const CartDrawer = () => {
       updateQuantity(firstItem.variant.id, 2);
       showToast('Unlocked 40% OFF + FREE SHIPPING on 2 Bottles!', 'success');
     }
+  };
+
+  const handleWhatsAppCheckout = () => {
+    setIsCartOpen(false);
+    redirectCartToWhatsApp({
+      items,
+      subtotal,
+      mrpSavings,
+      appliedCoupon,
+      couponDiscount,
+      shippingFee,
+      grandTotal,
+      customer: user ? { name: user.name, phone: user.contact } : null
+    });
   };
 
   return (
@@ -300,18 +315,18 @@ export const CartDrawer = () => {
               </div>
             </div>
 
-            {/* Checkout Button - Standardized Primary */}
+            {/* Checkout Button - Direct WhatsApp Order */}
             <button
-              onClick={openCheckout}
+              onClick={handleWhatsAppCheckout}
               className="btn-primary w-full"
             >
-              <span>Proceed to Checkout (₹{grandTotal.toFixed(2)})</span>
+              <span>Order Now on WhatsApp (₹{grandTotal.toFixed(2)})</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
             <div className="flex items-center justify-center space-x-1.5 text-xs text-slate-500 text-center">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Safe & Encrypted 256-bit Checkout • Instant Dispatch in 24h</span>
+              <span>Instant WhatsApp Order Confirmation • Fast Dispatch in 24h</span>
             </div>
 
           </div>

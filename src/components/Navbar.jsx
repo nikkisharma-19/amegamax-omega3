@@ -50,7 +50,7 @@ export const Navbar = () => {
         <div className="flex items-center justify-between h-20">
           
           {/* Mobile Menu Toggle & Brand Logo */}
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-2.5 sm:space-x-3 flex-shrink-0">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none"
@@ -65,18 +65,18 @@ export const Navbar = () => {
                 setActiveTab('home');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="cursor-pointer flex items-center space-x-3 group select-none"
+              className="cursor-pointer flex items-center space-x-2.5 sm:space-x-3 group select-none flex-shrink-0"
             >
               <img
                 src="/logo.png"
                 alt="Amega Max Logo"
-                className="w-11 h-11 sm:w-12 sm:h-12 object-contain group-hover:scale-105 transition-transform drop-shadow-sm rounded-full"
+                className="w-10 h-10 sm:w-12 sm:h-12 object-contain group-hover:scale-105 transition-transform drop-shadow-sm rounded-full flex-shrink-0"
               />
-              <div className="flex flex-col">
-                <span className="text-2xl sm:text-3xl font-black tracking-tight text-[#7A0000] flex items-baseline">
+              <div className="flex flex-col justify-center">
+                <span className="text-xl sm:text-2xl font-black tracking-tight leading-none text-[#7A0000] whitespace-nowrap">
                   Amega Max
                 </span>
-                <span className="text-xs font-semibold text-slate-500 tracking-wide">
+                <span className="text-[10px] font-medium text-slate-500 tracking-[0.04em] leading-tight mt-0.5 whitespace-nowrap">
                   Omega-3 Super Strength
                 </span>
               </div>
@@ -84,14 +84,14 @@ export const Navbar = () => {
           </div>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden lg:flex items-center space-x-1 font-semibold text-sm text-slate-600">
+          <div className="hidden lg:flex items-center space-x-0.5 xl:space-x-1 font-semibold text-xs xl:text-sm text-slate-600 whitespace-nowrap">
             
             <button
               onClick={() => {
                 setActiveTab('home');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`px-3 py-2 rounded-xl transition-colors ${
+              className={`px-2 xl:px-2.5 py-2 rounded-xl transition-colors ${
                 activeTab === 'home'
                   ? 'text-[#7A0000] font-bold bg-rose-50'
                   : 'hover:text-[#7A0000] hover:bg-slate-50'
@@ -102,14 +102,14 @@ export const Navbar = () => {
 
             <button
               onClick={() => scrollToSection('benefits-section')}
-              className="px-3 py-2 rounded-xl hover:text-[#7A0000] hover:bg-slate-50 transition-colors"
+              className="px-2 xl:px-2.5 py-2 rounded-xl hover:text-[#7A0000] hover:bg-slate-50 transition-colors"
             >
               Health Benefits
             </button>
 
             <button
               onClick={() => scrollToSection('product-showcase')}
-              className="px-3 py-2 rounded-xl text-[#7A0000] hover:bg-rose-50 transition-colors flex items-center space-x-1.5"
+              className="px-2 xl:px-2.5 py-2 rounded-xl text-[#7A0000] hover:bg-rose-50 transition-colors flex items-center space-x-1.5"
             >
               <span>Offers</span>
               <span className="text-xs font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">
@@ -119,7 +119,7 @@ export const Navbar = () => {
 
             <button
               onClick={() => setIsQuizOpen(true)}
-              className="flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-slate-600 font-semibold hover:text-[#7A0000] hover:bg-rose-50 transition-colors group"
+              className="flex items-center space-x-1.5 px-2 xl:px-2.5 py-2 rounded-xl text-slate-600 font-semibold hover:text-[#7A0000] hover:bg-rose-50 transition-colors group"
             >
               <Sparkles className="w-4 h-4 text-amber-400 group-hover:rotate-12 transition-transform" />
               <span>Dosage Calculator</span>
@@ -130,7 +130,7 @@ export const Navbar = () => {
                 setActiveTab('about');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`px-3.5 py-2 rounded-xl transition-colors ${
+              className={`px-2 xl:px-2.5 py-2 rounded-xl transition-colors ${
                 activeTab === 'about'
                   ? 'text-[#7A0000] font-bold bg-rose-50'
                   : 'hover:text-[#7A0000] hover:bg-slate-50'
@@ -144,7 +144,7 @@ export const Navbar = () => {
                 setActiveTab('faq');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`px-3.5 py-2 rounded-xl transition-colors ${
+              className={`px-2 xl:px-2.5 py-2 rounded-xl transition-colors ${
                 activeTab === 'faq'
                   ? 'text-[#7A0000] font-bold bg-rose-50'
                   : 'hover:text-[#7A0000] hover:bg-slate-50'
@@ -156,7 +156,7 @@ export const Navbar = () => {
             {/* Track Order */}
             <button
               onClick={() => setIsTrackOrderOpen(true)}
-              className="flex items-center space-x-1 px-3 py-2 rounded-xl text-slate-600 hover:text-[#7A0000] hover:bg-blue-50 transition-colors text-xs font-bold"
+              className="flex items-center space-x-1 px-2 xl:px-2.5 py-2 rounded-xl text-slate-600 hover:text-[#7A0000] hover:bg-blue-50 transition-colors text-xs font-bold"
             >
               <Truck className="w-4 h-4 text-[#7A0000]" />
               <span>Track Order</span>
@@ -164,12 +164,12 @@ export const Navbar = () => {
           </div>
 
           {/* Right Action Buttons */}
-          <div className="flex items-center space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3 flex-shrink-0">
             
             {/* Quick Offer Button */}
             <button
               onClick={() => scrollToSection('product-showcase')}
-              className="hidden md:flex items-center space-x-1.5 px-3.5 py-2 rounded-full bg-rose-50 text-[#7A0000] border border-rose-200 text-xs font-black hover:bg-rose-100 transition-colors"
+              className="hidden 2xl:flex items-center space-x-1.5 px-3 py-2 rounded-full bg-rose-50 text-[#7A0000] border border-rose-200 text-xs font-black hover:bg-rose-100 transition-colors whitespace-nowrap"
             >
               <Tag className="w-3.5 h-3.5" />
               <span>Buy 2 @ ₹778.80 (40% OFF)</span>
