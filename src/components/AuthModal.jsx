@@ -19,8 +19,24 @@ export const AuthModal = () => {
       showToast('Please enter your mobile number or email', 'error');
       return;
     }
-    setStep('otp');
-    showToast('OTP sent to ' + phoneOrEmail + ' (Use 1234 for demo)', 'info');
+    // OTP disabled for now
+    // setStep('otp');
+    // showToast('OTP sent to ' + phoneOrEmail + ' (Use 1234 for demo)', 'info');
+
+    // Direct login
+    const loggedUser = {
+      name: name || 'Valued Customer',
+      contact: phoneOrEmail,
+      isLoggedIn: true
+    };
+    setUser(loggedUser);
+    setIsAuthOpen(false);
+    showToast(`Welcome, ${loggedUser.name}!`, 'success');
+    if (items.length > 0) {
+      setTimeout(() => {
+        openCheckout();
+      }, 150);
+    }
   };
 
   const handleVerifyOtp = (e) => {
@@ -100,7 +116,7 @@ export const AuthModal = () => {
               <div>
                 <h3 className="text-xl font-black text-slate-900">Sign In / Sign Up</h3>
                 <p className="text-xs text-slate-500 mt-1">
-                  Enter your mobile number or email for instant OTP verification
+                  Enter your mobile number or email to continue
                 </p>
               </div>
 
@@ -141,7 +157,7 @@ export const AuthModal = () => {
                 type="submit"
                 className="btn-primary w-full"
               >
-                Send Verification OTP →
+                Continue →
               </button>
 
               <div className="flex items-center justify-center space-x-1.5 text-xs text-slate-500 text-center pt-2">
